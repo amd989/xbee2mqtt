@@ -2,6 +2,10 @@
 
 This guide covers running xbee2mqtt on Raspberry Pi with XBee connected via GPIO UART or USB.
 
+> **Dedicated Pi?** [`deploy/raspberry-pi/setup.sh`](../deploy/raspberry-pi/README.md) sets up a
+> native install as a low-power, read-only appliance in one step: xbee2mqtt as a systemd service,
+> the SD card never written, and automatic recovery from crashes, hangs and power cuts.
+
 ## Connection Options
 
 ### Option 1: USB Connection (Easiest)

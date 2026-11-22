@@ -1,0 +1,7 @@
+#!/bin/bash
+# Turn OFF the read-only overlay and reboot, for updates or config changes.
+set -e
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+raspi-config nonint disable_overlayfs
+echo "Overlay disabled. Rebooting into read-write mode..."
+sleep 2; systemctl reboot

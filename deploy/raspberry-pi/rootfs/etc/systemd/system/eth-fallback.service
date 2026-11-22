@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep eth0 off unless Wi-Fi fails (fallback access)
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/eth-fallback
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+#!/bin/bash
+# Turn ON the read-only overlay and reboot (normal operating mode).
+set -e
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+raspi-config nonint enable_overlayfs
+raspi-config nonint enable_bootro || true
+echo "Overlay enabled. Rebooting into read-only mode..."
+sleep 2; systemctl reboot

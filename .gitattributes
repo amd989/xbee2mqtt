@@ -1,0 +1,5 @@
+# Files that run or get installed on Linux must keep LF line endings,
+# even when the repository is checked out on Windows
+*.sh text eol=lf
+do text eol=lf
+deploy/raspberry-pi/rootfs/** text eol=lf

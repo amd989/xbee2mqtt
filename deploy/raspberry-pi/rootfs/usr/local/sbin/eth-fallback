@@ -1,0 +1,23 @@
+#!/bin/bash
+# Ethernet is disabled to save power. eth-off.service writes the rule below
+# into /run before NetworkManager starts, on every boot. If Wi-Fi is not
+# connected within 3 minutes, this removes the rule so Ethernet comes up.
+RULE=/run/NetworkManager/conf.d/90-eth0-off.conf
+case "${1:-}" in
+  --write-rule)
+    mkdir -p /run/NetworkManager/conf.d
+    printf '[keyfile]\nunmanaged-devices=interface-name:eth0\n' > "$RULE"
+    exit 0 ;;
+  --enable-now)
+    rm -f "$RULE"; nmcli general reload conf; exit 0 ;;
+esac
+for i in $(seq 1 36); do
+  if nmcli -t -f DEVICE,STATE dev 2>/dev/null | grep -q '^wlan0:connected$'; then
+    ip link set eth0 down
+    echo "wlan0 connected after $((i*5))s, eth0 kept down"
+    exit 0
+  fi
+  sleep 5
+done
+echo "wlan0 not connected after 180s, enabling eth0 as fallback"
+rm -f "$RULE"; nmcli general reload conf
